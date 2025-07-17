@@ -1,0 +1,36 @@
+[project]
+name = "simit-api-server"
+version = "1.0.0"
+description = "SIMIT API Server - Colombian Traffic Document Query System"
+requires-python = ">=3.11"
+dependencies = [
+    "blinker==1.7.0",
+    "fastapi>=0.116.1",
+    "flask-dance>=7.1.0",
+    "flask-login>=0.6.3",
+    "oauthlib>=3.3.1",
+    "psycopg2-binary>=2.9.10",
+    "pydantic>=2.0,<3.0",
+    "pyjwt>=2.10.1",
+    "python-multipart>=0.0.20",
+    "pytz>=2025.2",
+    "requests>=2.32.4",
+    "selenium-wire==5.1.0",
+    "sqlalchemy>=2.0.41",
+    "undetected-chromedriver==3.5.5",
+    "uvicorn>=0.35.0",
+]
+
+[project.scripts]
+start = "main:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["api*"]
+
+[tool.replit]
+run = "python main.py"
+entrypoint = "main.py"

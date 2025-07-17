@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>SIMIT | Estado de la cuenta</title>
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0, shrink-to-fit=no">
+    <meta charset="utf-8">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="https://www.fcm.org.co/simit/resources/images/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="https://www.fcm.org.co/simit/resources/images/favicon.ico" type="image/x-icon">
+
+    <!-- Fonts -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&display=swap">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="https://www.fcm.org.co/simit/dist/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body class="detail-page accesible-text-minus h-100 i4t-simit-home-CO_FCM i4t-CO_FCM i4t-desktop i4t-simit-Gral i4t-carouselsSTOP i4t-top">
+
+    <!-- Loader -->
+    <div>
+        <div id="loader" class="loader" style="display: none;"></div>
+    </div>
+    
+    <div class="container-fluid position-fixed-banner">
+        <div class="row bg-primary justify-content-md-between justify-content-center banner-accesibilidad header__navbar align-items-center">
+            <div role="navigation" aria-label="Información contacto SIMIT" class="d-flex flex-wrap navbar__items-container align-items-center">
+                <div class="col-auto pl-lg-5 px-md-4 pl-1 pr-0">
+                    <a role="button" aria-label="Panel accesibilidad" href="javascript:;" class="action-accessibility-panel">
+                        <em class="bx bx-handicap bx-tada-hover mt-1 popover-acc"></em>
+                    </a>
+                </div>
+                <div class="col-auto pl-lg-3 pr-md-4 pl-1 pr-2">
+                    <a href="tel:333 602 6800" title="Línea celular (+57) 333 602 68 00">
+                        <em class="bx bx-mobile-alt bx-tada-hover mr-1"></em>
+                        <span class="fs-13 align-text-top">Línea celular (+57) 333 602 68 00</span>
+                    </a>
+                </div>
+                <div class="col-auto pl-lg-3 pr-md-4 pl-1 pr-2">
+                    <a href="tel:+01 8000 413 588" aria-label="telefono. 01 8000 413 588">
+                        <em class="bx bx-phone bx-tada-hover mr-1"></em>
+                        <span class="fs-13 align-text-top">01 8000 413 588</span>
+                    </a>
+                </div>
+                <div class="col-auto pr-0 pl-1 pl-lg-3 d-none d-md-block">
+                    <a href="mailto:contactosimit@fcm.org.co" rel="noopener noreferrer">
+                        <em class="bx bx-envelope bx-tada-hover mr-1"></em>
+                        <span class="fs-13 align-text-top">contactosimit@fcm.org.co</span>
+                    </a>
+                </div>
+            </div>
+            <div role="navigation" aria-label="Redes sociales." class="d-lg-flex d-md-flex d-none">
+                <div class="col-auto pr-0">
+                    <a aria-label="Instagram Federación Colombia de Municipios" href="https://www.instagram.com/fedemunicipios/" target="_blank" rel="noopener noreferrer">
+                        <em class="bx bxl-instagram bx-tada-hover mt-1 popover-ins"></em>
+                    </a>
+                </div>
+                <div class="col-auto pr-0">
+                    <a aria-label="Twitter Federación Colombia de Municipios" href="https://twitter.com/fedemunicipios" target="_blank" rel="noopener noreferrer">
+                        <em class="bx bxl-twitter bx-tada-hover mt-1 popover-tw"></em>
+                    </a>
+                </div>
+                <div class="col-auto pr-0">
+                    <a aria-label="Facebook Federación Colombia de Municipios" href="https://www.facebook.com/FederacionColombianadeMunicipios/" target="_blank" rel="noopener noreferrer">
+                        <em class="bx bxl-facebook bx-tada-hover mt-1 popover-fb"></em>
+                    </a>
+                </div>
+                <div class="col-auto mr-3">
+                    <a aria-label="Youtube Federación Colombia de Municipios" href="https://www.youtube.com/user/fedemunicipios" target="_blank" rel="noopener noreferrer">
+                        <em class="bx bxl-youtube bx-tada-hover mt-1 popover-yt"></em>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="gadgets-menu" class="container-fluid banner-fixed">
+        <div role="banner" aria-label="Cabecera de la página.">
+            <nav aria-label="Menú de navegación principal SIMIT" class="row navbar main-header navbar-expand-lg navbar-light pb-3 pt-2 bg-white shadow-sm mt-2 mt-md-0">
+                <a href="/" aria-label="Simit - Federación Colombiana de Municipios" class="navbar-brand col col-md-2 p-0 ml-4">
+                    <img src="/static/img/logo-landing.png" width="auto" height="auto" alt="Simit - Federación Colombiana de Municipios" title="Simit - Federación Colombiana de Municipios" class="img-fluid">
+                </a>
+                <ul role="menubar" aria-label="Atención al ciudadano" class="list-unstyled flex-row d-lg-flex d-md-flex d-none row no-gutters align-items-center ml-auto mb-0">
+                    <li role="menuitem" class="mr-4">
+                        <a href="/" aria-label="Ir al inicio">
+                            <em class="bx bx-home bx-tada-hover popover-inicio"></em>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- content -->
+    <div class="h-100">
+        <div class="container-fluid main-layout-content h-100">
+            <div class="row main-row">
+                <div class="col-12 d-flex flex-column main-column">
+                    <div id="mainView" class="h-100" role="region" aria-label="Contenido principal.">
+                        <div class="pb-4">
+                            <section class="row align-items-center bg-main-section px-3 py-3">
+                                <div aria-labelledby="descripcionEstadoDeCuenta" class="col-lg-4 pr-0">
+                                    <h3 class="text-secondary font-weight-bold">Estado de cuenta</h3>
+                                    <p id="descripcionEstadoDeCuenta" class="fs-15 mb-lg-0 mb-2">Consulta aquí comparendos, multas y acuerdos de pago</p>
+                                </div>
+                                <div class="col-lg-4 pt-lg-3 pl-lg-0">
+                                    <form id="formGetEstadoCuenta" aria-label="Formulario consulta" novalidate="novalidate">
+                                        <div class="input-group input-main">
+                                            <input id="txtBusqueda" name="txtBusqueda" type="text" placeholder="Número de identificación o placa del vehículo" aria-label="Número de identificación o placa del vehículo" class="form-control border-0 valid" aria-invalid="false" readonly>
+                                            <div class="input-group-append">
+                                                <button tabindex="0" aria-label="Realizar consulta" type="submit" id="btnNumDocPlaca" class="btn btn-primary font-weight-bold btn-sm py-1 px-2">
+                                                    <em class="bx bx-search fs-27 align-middle"></em>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </section>
+                            
+                            <div class="container-fluid mb-4">
+                                <div class="row mt-3">
+                                    <div id="resumenEstadoCuenta" class="col-lg-6">
+                                        <div class="card bg-estado-section border-0 box-shadow-sm p-3">
+                                            <!-- Vista Desktop -->
+                                            <div class="d-none d-md-block">
+                                                <div class="row align-items-center">
+                                                    <div class="col-lg-3 col-md-3">
+                                                        <label class="font-weight-medium text-secondary">Resumen</label>
+                                                    </div>
+                                                    <div class="col-lg-3 col-md-3">
+                                                        <label>Comparendos: </label>
+                                                        <span id="comparendos">0</span>
+                                                    </div>
+                                                    <div class="col-lg-2 col-md-2">
+                                                        <label>Multas: </label>
+                                                        <span id="multas">0</span>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4">
+                                                        <label>Acuerdos de pago: </label>
+                                                        <span id="acuerdos">0</span>
+                                                    </div>
+                                                </div>
+                                                <div class="row align-items-center mt-2">
+                                                    <div class="col-lg-3 col-md-3">
+                                                        <span id="nombreInfractor"></span>
+                                                    </div>
+                                                    <div class="col-lg-5 col-md-5">
+                                                        <label>Cédula: </label>
+                                                        <span id="cedulaInfractor"></span>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4">
+                                                        <label>Total: </label>
+                                                        <span id="total">$ 0</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Vista Móvil -->
+                                            <div class="d-block d-md-none">
+                                                <div class="mb-3">
+                                                    <label class="font-weight-medium text-secondary">Resumen</label>
+                                                </div>
+                                                <div class="row mb-2">
+                                                    <div class="col-6">
+                                                        <label>Comparendos: </label>
+                                                        <span id="comparendosMobile">0</span>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <label>Multas: </label>
+                                                        <span id="multasMobile">0</span>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-2">
+                                                    <div class="col-12">
+                                                        <label>Acuerdos de pago: </label>
+                                                        <span id="acuerdosMobile">0</span>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-2">
+                                                    <div class="col-12">
+                                                        <span id="nombreInfractorMobile"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-2">
+                                                    <div class="col-12">
+                                                        <label>Cédula: </label>
+                                                        <span id="cedulaInfractorMobile"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <label>Total: </label>
+                                                        <span id="totalMobile">$ 0</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-lg-3 col-md-4 col-12 mt-lg-0 mt-3">
+                                        <div class="card border-0 box-shadow-sm py-2 px-3">
+                                            <label class="fs-14 font-weight-medium">Estado de cuenta</label>
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div id="estadoCuenta" class="d-flex align-items-center mt-2">
+                                                        <i class="bx bx-download mr-2"></i>
+                                                        <span class="fs-12 numero-link">Guardar estado</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-lg-3 col-md-4 col-12 mt-lg-0 mt-3">
+                                        <div class="card border-0 box-shadow-sm py-2 px-3">
+                                            <label class="fs-14 font-weight-medium">Cursos viales</label>
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div id="cursosViales" class="d-flex align-items-center mt-2">
+                                                        <i class="bx bx-history mr-2"></i>
+                                                        <span class="fs-12 numero-link" id="linkHistorial">Ver historial (0)</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Tabla de resultados -->
+                                <div class="row mt-4">
+                                    <div class="col-12">
+                                        <div class="card border-0 box-shadow-sm">
+                                            <div class="card-header bg-white border-0">
+                                                <h5 class="mb-0">Comparendos y Multas</h5>
+                                            </div>
+                                            <div class="card-body p-0">
+                                                <!-- Vista Desktop -->
+                                                <div class="d-none d-md-block">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-hover mb-0" id="resultadosTable">
+                                                            <thead class="thead-light">
+                                                                <tr>
+                                                                    <th scope="col">Tipo</th>
+                                                                    <th scope="col">Notificación</th>
+                                                                    <th scope="col">Placa</th>
+                                                                    <th scope="col">Secretaría</th>
+                                                                    <th scope="col">Infracción</th>
+                                                                    <th scope="col">Estado</th>
+                                                                    <th scope="col">Valor</th>
+                                                                    <th scope="col">Valor a pagar</th>
+                                                                    <th scope="col" class="checkbox-container" style="width: 50px; position: relative;">
+                                                                        <input type="checkbox" class="payment-checkbox-master" id="selectAllCheckbox" title="Seleccionar todos">
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="resultadosTableBody">
+                                                                <!-- Los resultados se insertarán aquí -->
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                
+                                                <!-- Vista Móvil -->
+                                                <div class="d-block d-md-none" id="resultadosMobile">
+                                                    <!-- Las tarjetas se insertarán aquí -->
+                                                </div>
+                                                <div class="p-3 border-top">
+                                                    <!-- Total para desktop - alineado a la derecha -->
+                                                    <div class="row d-none d-md-block">
+                                                        <div class="col-12 text-right" style="padding-right: 170px;">
+                                                            <strong id="totalFinal">Total (0): $ 0</strong>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <!-- Total para móvil - centrado -->
+                                                    <div class="row d-block d-md-none">
+                                                        <div class="col-12 text-center">
+                                                            <strong id="totalFinalMobile">Total (0): $ 0</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Total adicional para pagar -->
+                                <div class="row mt-4">
+                                    <!-- Desktop - alineado a la derecha -->
+                                    <div class="col-12 text-right d-none d-md-block" style="padding-right: 170px;">
+                                        <h4 class="mb-0">Total a pagar (0): <span id="totalAPagar">$ 0</span></h4>
+                                    </div>
+                                    
+                                    <!-- Móvil - centrado -->
+                                    <div class="col-12 text-center d-block d-md-none">
+                                        <h4 class="mb-0">Total a pagar (0): <span id="totalAPagarMobile">$ 0</span></h4>
+                                    </div>
+                                </div>
+                                
+                                <!-- Botones de acción -->
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <button type="button" class="btn btn-primary btn-block" id="btnPagar" disabled>
+                                            Pagar
+                                        </button>
+                                        <a href="/pay" class="btn btn-primary btn-block" id="btnPagarLink" style="display: none;">
+                                            Pagar
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/detail.js"></script>
+</body>
+
+</html>

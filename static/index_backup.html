@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMIT API Server - Active</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .status {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .endpoints {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .endpoint {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 3px;
+            border-left: 4px solid #2196F3;
+        }
+        a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SIMIT API Server</h1>
+        
+        <div class="status">
+            ✅ Service is Running Successfully
+        </div>
+        
+        <div class="endpoints">
+            <h3>Available Endpoints:</h3>
+            <div class="endpoint">
+                <strong>API Base:</strong> <a href="/api/v1">/api/v1</a> - Main API endpoints
+            </div>
+            <div class="endpoint">
+                <strong>Health Check:</strong> <a href="/health">/health</a> - System health status
+            </div>
+            <div class="endpoint">
+                <strong>Query Document:</strong> <a href="/api/v1/consulta">/api/v1/consulta</a> - SIMIT document query
+            </div>
+            <div class="endpoint">
+                <strong>Test Page:</strong> <a href="/prueba">/prueba</a> - API testing interface
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px; color: #666;">
+            <p>SIMIT Document Query System - Colombian Traffic Documents</p>
+            <p>Server ready for traffic document queries</p>
+        </div>
+    </div>
+</body>
+</html>

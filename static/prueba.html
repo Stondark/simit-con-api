@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMIT - Prueba API</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .json-container {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            overflow-y: auto;
+            max-height: 80vh;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .json-key {
+            color: #9cdcfe;
+        }
+        .json-string {
+            color: #ce9178;
+        }
+        .json-number {
+            color: #b5cea8;
+        }
+        .json-boolean {
+            color: #569cd6;
+        }
+        .json-null {
+            color: #808080;
+        }
+        .loading-spinner {
+            text-align: center;
+            padding: 40px;
+        }
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .response-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        /* Spinner simple y pequeño */
+        .simple-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: simpleSpin 1s linear infinite;
+            display: inline-block;
+            margin: 0 auto;
+        }
+
+        @keyframes simpleSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="form-container">
+                    <h2 class="mb-4 text-center">SIMIT API - Prueba de Consulta</h2>
+                    <p class="text-center text-muted">Ingresa un número de documento o placa para ver la respuesta JSON COMPLETA tal como la devuelve la API</p>
+                    <div class="alert alert-info">
+                        <strong>Nota:</strong> Esta página muestra la respuesta exacta de la API sin filtros ni modificaciones. 
+                        Ejemplos: <code>HTT18B</code> (placa), <code>1095933567</code> (cédula)
+                    </div>
+                    
+                    <form id="pruebaForm">
+                        <div class="mb-3">
+                            <label for="documentNumber" class="form-label">Número de Documento o Placa:</label>
+                            <input type="text" class="form-control" id="documentNumber" name="documentNumber" 
+                                   placeholder="Ej: HTT18B (placa) o 1095933567 (cédula)" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Consultar API</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="responseContainer" class="response-container" style="display: none;">
+                    <h3 class="mb-3">Respuesta JSON COMPLETA de la API:</h3>
+                    <div class="alert alert-warning">
+                        <strong>Información:</strong> Esta es la respuesta exacta que devuelve la API SIMIT, 
+                        incluyendo todos los campos, estructuras de datos y metadatos sin ningún filtro aplicado.
+                    </div>
+                    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                        <div class="simple-spinner"></div>
+                        <p class="mt-2 text-muted">Consultando API SIMIT...</p>
+                    </div>
+                    <div id="jsonResponse" class="json-container"></div>
+                    <div id="copyButton" class="mt-3" style="display: none;">
+                        <button class="btn btn-secondary" onclick="copyToClipboard()">
+                            <i class="fas fa-copy"></i> Copiar JSON
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('pruebaForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const documentNumber = document.getElementById('documentNumber').value;
+            const responseContainer = document.getElementById('responseContainer');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const jsonResponse = document.getElementById('jsonResponse');
+            
+            // Mostrar contenedor de respuesta y spinner
+            responseContainer.style.display = 'block';
+            loadingSpinner.style.display = 'block';
+            jsonResponse.innerHTML = '';
+            
+            try {
+                const response = await fetch('/api/v1/consulta', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        document_number: documentNumber
+                    })
+                });
+                
+                const data = await response.json();
+                
+                // Ocultar spinner
+                loadingSpinner.style.display = 'none';
+                
+                // Mostrar JSON formateado
+                jsonResponse.innerHTML = formatJSON(data);
+                
+                // Mostrar botón de copiar
+                document.getElementById('copyButton').style.display = 'block';
+                
+                // Guardar datos para copiar
+                window.lastApiResponse = data;
+                
+            } catch (error) {
+                loadingSpinner.style.display = 'none';
+                jsonResponse.innerHTML = formatJSON({
+                    error: true,
+                    message: 'Error al consultar la API',
+                    details: error.message
+                });
+            }
+        });
+        
+        function formatJSON(obj) {
+            // Asegurarse de que mostramos el JSON completo sin truncamiento
+            const jsonString = JSON.stringify(obj, null, 2);
+            
+            return jsonString
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/("([^"\\]|\\.)*")\s*:/g, '<span class="json-key">$1</span>:')
+                .replace(/:\s*("([^"\\]|\\.)*")/g, ': <span class="json-string">$1</span>')
+                .replace(/:\s*(\d+(\.\d+)?)/g, ': <span class="json-number">$1</span>')
+                .replace(/:\s*(true|false)/g, ': <span class="json-boolean">$1</span>')
+                .replace(/:\s*(null)/g, ': <span class="json-null">$1</span>');
+        }
+        
+        function copyToClipboard() {
+            if (window.lastApiResponse) {
+                const jsonString = JSON.stringify(window.lastApiResponse, null, 2);
+                navigator.clipboard.writeText(jsonString).then(() => {
+                    const button = document.querySelector('#copyButton button');
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '<i class="fas fa-check"></i> ¡Copiado!';
+                    button.classList.remove('btn-secondary');
+                    button.classList.add('btn-success');
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.classList.remove('btn-success');
+                        button.classList.add('btn-secondary');
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Error al copiar: ', err);
+                    alert('Error al copiar al portapapeles');
+                });
+            }
+        }
+    </script>
+</body>
+</html>
